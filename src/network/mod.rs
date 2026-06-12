@@ -69,11 +69,11 @@ impl<G: Gate> Network<G> {
         let id = Id::from(self.nodes.len() as u32);
         if node.is_leaf() {
             self.leaves.push(id);
-            if let Node::Input(i) = &node
-                && *i >= self.inputs.len() as u32
-            {
-                assert_eq!(*i, self.inputs.len() as u32);
-                self.inputs.push(id);
+            if let Node::Input(i) = &node {
+                if *i >= self.inputs.len() as u32 {
+                    assert_eq!(*i, self.inputs.len() as u32);
+                    self.inputs.push(id);
+                }
             };
         } else {
             if node
